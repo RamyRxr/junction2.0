@@ -1,0 +1,135 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--critical);
+
+  --color-normal: var(--normal);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-offline: var(--offline);
+
+  --color-deep: var(--deep);
+  --color-deep-raised: var(--deep-raised);
+  --color-deep-foreground: var(--deep-foreground);
+  --color-deep-muted: var(--deep-muted);
+  --color-aqua: var(--aqua);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+}
+
+:root {
+  --background: #eff4f4;
+  --card: #ffffff;
+  --foreground: #0c2b33;
+  --muted: #e4eded;
+  --muted-foreground: #48636a;
+  --border: #d2dfe0;
+  --input: #7f979c;
+  --primary: #0a6e80;
+  --primary-foreground: #ffffff;
+  --ring: #0a6e80;
+
+  --normal: #1a7a58;
+  --warning: #935600;
+  --critical: #bd2f28;
+  --offline: #586c73;
+
+  /* Navigation and login share one deep-water surface in both themes. */
+  --deep: #0b2c35;
+  --deep-raised: #14404b;
+  --deep-foreground: #e9f4f5;
+  --deep-muted: #a3c0c5;
+  --aqua: #12b8ce;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #07181d;
+  --card: #0e262d;
+  --foreground: #e3f0f1;
+  --muted: #17353d;
+  --muted-foreground: #9db8bd;
+  --border: #21444d;
+  --input: #5d7b82;
+  --primary: #2fc3d7;
+  --primary-foreground: #04252b;
+  --ring: #2fc3d7;
+
+  --normal: #4cc79a;
+  --warning: #f0b24f;
+  --critical: #ff8176;
+  --offline: #93a9ae;
+
+  --deep: #0a2128;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: white;
+  }
+}

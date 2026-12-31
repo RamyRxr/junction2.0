@@ -1,0 +1,12 @@
+{
+  "name": "Aqua Farm",
+  "short_name": "Aqua Farm",
+  "description": "Surveillance des bassins piscicoles en Algérie",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b2c35",
+  "theme_color": "#0b2c35",
+  "lang": "fr",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
